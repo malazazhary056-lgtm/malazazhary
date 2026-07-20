@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Dashboard</title>
+    <style>
+        /* التنسيقات الأساسية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* شريط التنقل الجانبي (Sidebar) */
+        .sidebar {
+            width: 260px;
+            background-color: #1e293b;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .sidebar .brand {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #334155;
+            color: #38bdf8;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: #334155;
+            color: #fff;
+            border-right: 4px solid #38bdf8;
+        }
+
+        /* منطقة المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* شريط التنقل العلوي (Navbar) */
+        .navbar {
+            background-color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+        }
+
+        /* الحاوية الداخلية للمحتوى */
+        .container {
+            padding: 30px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #0f172a;
+        }
+
+        /* بطاقات الإحصائيات (Cards) */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card .card-title {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .card .card-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        /* أقسام إحصائية ملونة */
+        .card.primary { border-top: 4px solid #3b82f6; }
+        .card.success { border-top: 4px solid #10b981; }
+        .card.warning { border-top: 4px solid #f59e0b; }
+        .card.danger  { border-top: 4px solid #ef4444; }
+
+        /* جداول البيانات */
+        .data-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .data-section h3 {
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-badge.completed { background-color: #d1fae5; color: #065f46; }
+        .status-badge.pending { background-color: #fef3c7; color: #92400e; }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            body { flex-direction: column; overflow: auto; }
+            .sidebar { width: 100%; height: auto; }
+            .sidebar .brand { margin-bottom: 20px; }
+            .sidebar-menu { display: flex; flex-wrap: wrap; gap: 10px; }
+            .sidebar-menu li { flex: 1; min-width: 120px; margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل الجانبي -->
+    <aside class="sidebar">
+        <div class="brand">لوحة التحكم</div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active">الرئيسية</a></li>
+            <li><a href="#">المستخدمين</a></li>
+            <li><a href="#">المبيعات</a></li>
+            <li><a href="#">التقارير</a></li>
+            <li><a href="#">الإعدادات</a></li>
+        </ul>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        
+        <!-- شريط علوي -->
+        <header class="navbar">
+            <div class="search-bar">
+                <strong style="color: #64748b;">مرحباً بك مجدداً منير! 👋</strong>
+            </div>
+            <div class="user-profile">
+                <span>المدير العام</span>
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="صورة المستخدم">
+            </div>
+        </header>
+
+        <!-- حاوية البيانات الأساسية -->
+        <div class="container">
+            <h2 class="page-title">نظرة عامة على النظام</h2>
+
+            <!-- بطاقات الإحصائيات الفورية -->
+            <section class="cards-grid">
+                <div class="card primary">
+                    <span class="card-title">إجمالي المستخدمين</span>
+                    <span class="card-value">1,250</span>
+                </div>
+                <div class="card success">
+                    <span class="card-title">الأرباح الشهرية</span>
+                    <span class="card-value">$8,450</span>
+                </div>
+                <div class="card warning">
+                    <span class="card-title">الطلبات المعلقة</span>
+                    <span class="card-value">14</span>
+                </div>
+                <div class="card danger">
+                    <span class="card-title">الشكاوى والبلاغات</span>
+                    <span class="card-value">3</span>
+                </div>
+            </section>
+
+            <!-- قسم جدول العمليات الأخيرة -->
+            <section class="data-section">
+                <h3>أحدث العمليات والطلبات</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1024</td>
+                                <td>أحمد علي</td>
+                                <td>2026/07/20</td>
+                                <td>$150.00</td>
+                                <td><span class="status-badge completed">مكتمل</span></td>
+                            </tr>
+                            <tr>
+                                <td>#1023</td>
+                                <td>سارة محمد</td>
+                                <td>2026/07/19</td>
+                                <td>$85.00</td>
+                                <td><span class="status-badge pending">قيد الانتظار</span></td>
+                            </tr>
+                            <tr>
+                                <td>#1022</td>
+                                <td>خالد عبد الله</td>
+                                <td>2026/07/18</td>
+                                <td>$320.00</td>
+                                <td><span class="status-badge completed">مكتمل</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+  </html>
